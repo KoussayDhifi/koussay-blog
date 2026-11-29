@@ -9,7 +9,7 @@ math: true
 mermaid: true
 ---
 
-## Intoduction
+## Introduction
 
 [Spookifier](https://app.hackthebox.com/challenges/Spookifier) challenge within HTB is a good start to get initiated into the SSTI vulnerability within web applications.
 

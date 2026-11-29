@@ -1,0 +1,1218 @@
+@font-face {
+  font-family: "8bitoperator JVE";
+  src: url('../undetaleTheme/8bitoperator_jve.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --undertale-black: #000000;
+  --undertale-white: #ffffff;
+  --undertale-yellow: #ffff00;
+  --undertale-red: #ff0000;
+  --undertale-red-soft: rgba(255, 0, 0, 0.12);
+  --undertale-panel: #050505;
+  --undertale-border: #ffffff;
+  --undertale-bg: #000000;
+  --undertale-shadow: rgba(255, 255, 255, 0.08);
+  --undertale-font: "8bitoperator JVE", "Courier New", monospace;
+  --undertale-code-font: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --blogs-overlay: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55));
+}
+
+/* ---------- Pixel-font rendering ---------- */
+/* Never fake bold/italic: the font only has weight 400, and a synthesized
+   bold smears the pixels and looks "smooth". */
+html,
+body,
+body * {
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: optimizeSpeed;
+  font-synthesis: none;
+}
+
+h1, h2, h3, h4, h5, h6,
+strong, b, th {
+  font-weight: 400;
+}
+
+em, i {
+  font-style: normal;
+}
+
+html {
+  background: var(--undertale-bg);
+}
+
+body {
+  background: var(--undertale-bg);
+  color: var(--undertale-white);
+  font-family: var(--undertale-font);
+  font-size: 18px;
+  cursor: url('../undetaleTheme/Undertale_red_soul.svg') 8 8, pointer;
+}
+
+body.blogs-page,
+body.about-page,
+body.contact-page {
+  position: relative;
+  background: transparent;
+}
+
+body.blogs-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--blogs-overlay), url('../undetaleTheme/ruins_1x.png') 18% center / cover no-repeat;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+body.contact-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--blogs-overlay), url('../undetaleTheme/hall_1x.png') 18% center / cover no-repeat;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+body.about-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--blogs-overlay), url('../undetaleTheme/castle_1x.png') 18% center / cover no-repeat;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+body.certifications-page {
+  position: relative;
+  background: transparent;
+}
+
+body.certifications-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--blogs-overlay), url('../undetaleTheme/hotland_1x.png') 18% center / cover no-repeat;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+body.projects-page,
+body.resume-page {
+  position: relative;
+  background: transparent;
+}
+
+body.projects-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--blogs-overlay), url('../undetaleTheme/snowdin_1x.png') 18% center / cover no-repeat;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+body.resume-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--blogs-overlay), url('../undetaleTheme/core_1x.png') 18% center / cover no-repeat;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+body.blogs-page #main-wrapper,
+body.projects-page #main-wrapper,
+body.about-page #main-wrapper,
+body.contact-page #main-wrapper,
+body.certifications-page #main-wrapper,
+body.resume-page #main-wrapper {
+  background: transparent;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+a,
+#undertale-menu,
+.undertale-menu-item,
+#undertale-intro-name,
+#undertale-intro-alias,
+#undertale-sound-toggle,
+.undertale-button,
+#undertale-error,
+main,
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6,
+main p,
+main li,
+main td,
+main th,
+main code,
+main pre,
+main .card-title,
+main .page-content,
+main .content,
+main .post-meta,
+#search-input,
+#search-results,
+#search-trigger,
+#search-cancel,
+#sidebar,
+#topbar-wrapper,
+#topbar,
+#panel-wrapper,
+#tail-wrapper,
+#mask {
+  font-family: var(--undertale-font);
+}
+
+*::selection {
+  background: var(--undertale-yellow);
+  color: var(--undertale-black);
+}
+
+a {
+  color: var(--undertale-white);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+main a,
+main a:link,
+main a:visited,
+main a:active,
+.article a,
+.article a:link,
+.article a:visited,
+.article a:active,
+.page-content a,
+.page-content a:link,
+.page-content a:visited,
+.page-content a:active,
+.content a,
+.content a:link,
+.content a:visited,
+.content a:active {
+  color: var(--undertale-white) !important;
+  text-decoration-color: var(--undertale-white) !important;
+}
+
+/* ---------- Global interaction polish ---------- */
+a,
+button,
+[role='button'],
+.nav-link,
+.toc-link,
+.tag,
+.category,
+.page-link,
+.pagination a,
+.pagination button,
+.btn,
+.search-result,
+.undertale-dialogue-link,
+.undertale-dialogue-item,
+.undertale-menu-item,
+.undertale-button,
+#undertale-sound-toggle,
+#back-to-top {
+  transition: none !important;
+  transform: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+a:hover,
+a:focus-visible,
+button:hover,
+button:focus-visible,
+[role='button']:hover,
+[role='button']:focus-visible,
+.nav-link:hover,
+.nav-link:focus-visible,
+.toc-link:hover,
+.toc-link:focus-visible,
+.tag:hover,
+.tag:focus-visible,
+.category:hover,
+.category:focus-visible,
+.page-link:hover,
+.page-link:focus-visible,
+.pagination a:hover,
+.pagination a:focus-visible,
+.pagination button:hover,
+.pagination button:focus-visible,
+.btn:hover,
+.btn:focus-visible,
+.search-result:hover,
+.search-result:focus-visible,
+.undertale-dialogue-link:hover,
+.undertale-dialogue-link:focus-visible,
+.undertale-dialogue-item:hover,
+.undertale-dialogue-item:focus-visible,
+.undertale-button:hover,
+.undertale-button:focus-visible,
+#undertale-sound-toggle:hover,
+#undertale-sound-toggle:focus-visible,
+#undertale-menu-toggle:hover,
+#undertale-menu-toggle:focus-visible,
+main a:hover,
+main a:focus-visible,
+main a:active,
+main a:not(.img-link):hover,
+main a:not(.img-link):focus-visible,
+main a:not(.img-link):active,
+.content a:hover,
+.content a:focus-visible,
+.content a:not(.img-link):hover,
+.content a:not(.img-link):focus-visible,
+.page-content a:hover,
+.page-content a:focus-visible,
+.page-content a:not(.img-link):hover,
+.page-content a:not(.img-link):focus-visible,
+.article a:hover,
+.article a:focus-visible,
+.article a:not(.img-link):hover,
+.article a:not(.img-link):focus-visible,
+#search-results a:hover,
+#search-results a:focus-visible,
+#search-hints .post-tag:hover,
+#search-hints .post-tag:focus-visible,
+footer a:hover,
+footer a:focus-visible,
+#topbar #breadcrumb a:hover,
+#topbar #breadcrumb a:focus-visible,
+.post-meta a:not([class]):hover,
+.post-meta a:not([class]):focus-visible,
+.content a:not(.img-link):hover,
+.content a:not(.img-link):focus-visible {
+  color: #ffff00 !important;
+  text-decoration-color: #ffff00 !important;
+  background: transparent !important;
+  border-color: var(--undertale-border) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  a:hover,
+  button:hover,
+  .undertale-menu-item:hover,
+  .undertale-dialogue-item:hover,
+  .undertale-dialogue-link:hover,
+  .undertale-button:hover,
+  #undertale-sound-toggle:hover {
+    color: var(--undertale-white) !important;
+  }
+}
+
+img,
+svg,
+video,
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- Layout ---------- */
+#main-wrapper {
+  background: var(--undertale-bg);
+  min-height: 100vh;
+}
+
+#main-wrapper > .container {
+  padding-top: 72px;
+  padding-bottom: 32px;
+}
+
+#sidebar,
+#topbar-wrapper,
+#panel-wrapper,
+#tail-wrapper,
+#mask,
+.notification,
+#back-to-top {
+  display: none !important;
+}
+
+main {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+  border: 4px solid var(--undertale-border);
+  background: var(--undertale-panel);
+  box-shadow: inset 0 0 0 2px #ffffff;
+  min-height: 70vh;
+}
+
+main article {
+  color: var(--undertale-white);
+}
+
+/* ---------- Headings (sizes are multiples of 16px) ---------- */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6,
+main .post-title,
+main .page-title,
+main .card-title {
+  color: var(--undertale-white);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+main h1 { font-size: clamp(40px, 4vw, 56px); line-height: 1.15; }
+main h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.25; }
+main h3 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.3; }
+main h4,
+main h5,
+main h6 { font-size: clamp(22px, 2vw, 28px); line-height: 1.5; }
+
+/* ---------- Content ---------- */
+main .content,
+main .page-content,
+main .post-content {
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.8;
+}
+
+main .content p,
+main .content li,
+main .content blockquote,
+main .content td,
+main .content th,
+main .content code,
+main .content pre {
+  color: var(--undertale-white);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+main .content blockquote,
+main .content table,
+main .content pre,
+main .content figure,
+main .content .dialogue-box {
+  border: 3px solid var(--undertale-border);
+  background: #000000;
+  box-shadow: inset 0 0 0 2px var(--undertale-border);
+  padding: 16px 16px 12px;
+  margin: 24px 0;
+}
+
+main .content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+main .content th,
+main .content td {
+  border: 2px solid #fff;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+main .content pre,
+main .highlight,
+main .highlighter-rouge,
+main pre {
+  width: min(100%, 1100px);
+  max-width: 100%;
+  background: transparent;
+  border: 3px solid var(--undertale-border);
+  box-shadow: inset 0 0 0 2px var(--undertale-border);
+  margin: 24px auto;
+  overflow-x: auto;
+  padding: 18px 20px;
+}
+
+main .content code,
+main .highlight code,
+main .highlighter-rouge code,
+main pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-family: var(--undertale-code-font);
+}
+
+main code.highlighter-rouge {
+  padding: 0.05em 0.3em;
+  border: 1px solid var(--undertale-border);
+  background: transparent;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+main .content pre code,
+main .highlight,
+main pre {
+  font-family: var(--undertale-code-font);
+}
+
+main .content pre code {
+  background: transparent;
+  padding: 0;
+}
+
+main .code-header {
+  display: none !important;
+}
+
+main .highlight pre,
+main .highlight table,
+main .highlighter-rouge pre,
+main pre {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+main .highlighter-rouge:not([class*='language-']) {
+  background: #000000;
+  border: 3px solid var(--undertale-border);
+  box-shadow: inset 0 0 0 2px var(--undertale-border);
+}
+
+main .highlighter-rouge:not([class*='language-']) .highlight,
+main .highlighter-rouge:not([class*='language-']) .highlight pre,
+main .highlighter-rouge:not([class*='language-']) .highlight code,
+main .highlighter-rouge:not([class*='language-']) code {
+  background: transparent !important;
+  color: var(--undertale-white) !important;
+  text-shadow: none !important;
+}
+
+main .highlighter-rouge:not([class*='language-']) .highlight * {
+  background: transparent !important;
+  color: var(--undertale-white) !important;
+  text-shadow: none !important;
+}
+
+main .content img {
+  max-width: 100%;
+  border: 3px solid #fff;
+  padding: 6px;
+  background: #000;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+}
+
+.pagination .page-item {
+  display: inline-flex;
+}
+
+.pagination .page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 3px solid var(--undertale-border);
+  background: #000;
+  color: var(--undertale-white);
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.pagination .page-item.active .page-link,
+.pagination .page-link:hover,
+.pagination .page-link:focus-visible {
+  color: var(--undertale-yellow);
+  outline: none;
+}
+
+.pagination .page-item.disabled .page-link {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.pagination .page-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--undertale-white);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+/* ---------- Main menu ---------- */
+/* Keep the menu fixed to the top-right corner, with balanced spacing and no
+   transform-based centering. This leaves a large empty area on the left while
+   preserving the Undertale menu feel. */
+.undertale-menu {
+  position: fixed;
+  top: clamp(10px, 1.2vw, 16px);
+  left: clamp(10px, 1.5vw, 16px);
+  right: auto;
+  width: min(340px, calc(100vw - clamp(24px, 4vw, 48px)));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.92);
+  border: 4px solid var(--undertale-border);
+  box-shadow: inset 0 0 0 2px var(--undertale-border);
+}
+
+.undertale-menu-toggle {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 60;
+  display: none;
+  appearance: none;
+  border: 3px solid var(--undertale-border);
+  background: #000;
+  color: var(--undertale-white);
+  padding: 8px 12px;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.undertale-menu::before {
+  content: 'MAIN MENU';
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(24px, 2vw, 42px);
+  line-height: 1.2;
+  color: var(--undertale-yellow);
+  margin-bottom: 8px;
+  letter-spacing: 4px;
+}
+
+.undertale-menu-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 8px 16px 8px 40px;
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--undertale-white);
+  text-align: left;
+  cursor: pointer;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: none;
+}
+
+.undertale-menu-item::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background-image: url('../undetaleTheme/Undertale_red_soul.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+
+.undertale-menu-item.is-selected {
+  color: var(--undertale-yellow);
+  border-color: transparent;
+  background: transparent;
+  transform: none;
+}
+
+.undertale-menu-item.is-selected::before {
+  opacity: 1;
+}
+
+.undertale-menu-item:focus-visible,
+.undertale-menu-item:hover {
+  outline: none;
+  border-color: transparent;
+  background: transparent;
+  color: var(--undertale-yellow);
+}
+
+/* ---------- Intro ---------- */
+#undertale-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+#undertale-intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#undertale-intro-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  min-width: min(90vw, 760px);
+  padding: 32px 24px 28px;
+  border: 4px solid var(--undertale-border);
+  background: rgba(0, 0, 0, 0.94);
+  box-shadow: inset 0 0 0 2px var(--undertale-border), 0 0 0 4px rgba(255, 255, 255, 0.06);
+  transform: translateY(12px);
+  opacity: 0;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+#undertale-intro.visible #undertale-intro-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#undertale-intro.closing #undertale-intro-panel {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+#undertale-intro-welcome,
+#undertale-intro-hint,
+#undertale-intro-name,
+#undertale-intro-alias {
+  font-size: 64px;
+  line-height: 80px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--undertale-white);
+  min-height: 80px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+#undertale-intro-welcome,
+#undertale-intro-hint {
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  min-height: auto;
+  text-transform: none;
+  opacity: 1;
+  transform: none;
+}
+
+#undertale-intro-hint {
+  color: var(--undertale-yellow);
+}
+
+#undertale-intro-name.is-visible,
+#undertale-intro-alias.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#undertale-intro-alias {
+  font-size: 32px;
+  line-height: 48px;
+  min-height: 48px;
+  letter-spacing: 2px;
+  color: var(--undertale-yellow);
+}
+
+#undertale-intro-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#undertale-intro-start {
+  margin-top: 8px;
+}
+
+#undertale-intro.startup-mode #undertale-intro-skip {
+  display: none;
+}
+
+/* ---------- Buttons ---------- */
+.undertale-button,
+#undertale-sound-toggle {
+  appearance: none;
+  border: 3px solid var(--undertale-border);
+  background: #000;
+  color: var(--undertale-white);
+  padding: 8px 16px;
+  font-size: 18px;
+  line-height: 26px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.undertale-button:hover,
+.undertale-button:focus-visible,
+#undertale-sound-toggle:hover,
+#undertale-sound-toggle:focus-visible {
+  color: var(--undertale-yellow);
+  outline: none;
+}
+
+#undertale-sound-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 90;
+}
+
+/* ---------- Error box ---------- */
+/* Centered with inset + auto margins (no translateX(-50%)). */
+#undertale-error {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  margin: 0 auto;
+  width: min(90vw, 620px);
+  z-index: 80;
+  border: 3px solid var(--undertale-border);
+  background: rgba(0, 0, 0, 0.95);
+  color: var(--undertale-white);
+  padding: 16px 20px;
+  display: none;
+}
+
+#undertale-error.visible {
+  display: block;
+}
+
+#undertale-error strong {
+  color: var(--undertale-yellow);
+}
+
+/* ---------- Shared Undertale dialogue/list styling ---------- */
+.dialogue-box,
+.undertale-dialogue-list,
+.undertale-dialogue-item,
+.undertale-dialogue-link,
+.undertale-page-header,
+.undertale-page-title,
+.undertale-page-subtitle {
+  box-sizing: border-box;
+}
+
+.dialogue-box {
+  width: min(100%, 1100px);
+  max-width: 100%;
+  border: 3px solid var(--undertale-border);
+  background: #000;
+  box-shadow: inset 0 0 0 2px var(--undertale-border);
+  padding: 24px 28px 18px;
+  margin: 24px auto;
+}
+
+.undertale-page-header {
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.undertale-page-title {
+  margin: 0 0 12px;
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1.1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--undertale-yellow);
+}
+
+.undertale-page-subtitle {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.6;
+  color: var(--undertale-white);
+}
+
+.dialogue-box p:last-child,
+.dialogue-box ul:last-child,
+.dialogue-box ol:last-child {
+  margin-bottom: 0;
+}
+
+.undertale-dialogue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.undertale-dialogue-item {
+  display: block;
+  width: 100%;
+  background: #000;
+  border: 3px solid var(--undertale-border);
+  box-shadow: inset 0 0 0 2px var(--undertale-border);
+  padding: 20px 18px 18px;
+  color: var(--undertale-white);
+  transition: none;
+}
+
+.undertale-dialogue-item:hover,
+.undertale-dialogue-item:focus-within,
+.undertale-dialogue-item:focus-visible {
+  border-color: var(--undertale-yellow);
+  color: var(--undertale-yellow);
+}
+
+.undertale-dialogue-link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.undertale-dialogue-link:hover,
+.undertale-dialogue-link:focus-visible {
+  color: var(--undertale-yellow);
+  text-decoration: none;
+}
+
+.undertale-dialogue-title {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.undertale-dialogue-meta,
+.undertale-dialogue-excerpt {
+  margin: 0;
+  font-size: 20px;
+  line-height: 32px;
+  color: inherit;
+}
+
+.undertale-dialogue-meta {
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+.undertale-dialogue-excerpt {
+  margin-top: 12px;
+}
+
+#post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0;
+  background: #000;
+}
+
+#post-list .card-wrapper {
+  background: #000;
+  border: 3px solid var(--undertale-border);
+  box-shadow: inset 0 0 0 2px var(--undertale-border);
+  padding: 0;
+  margin: 0;
+  transition: none;
+}
+
+#post-list .card-wrapper:hover,
+#post-list .card-wrapper:focus-within {
+  border-color: var(--undertale-yellow);
+}
+
+#post-list .post-preview {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: var(--undertale-white);
+  padding: 0;
+}
+
+#post-list .post-preview:hover,
+#post-list .post-preview:focus-visible {
+  color: var(--undertale-yellow);
+  text-decoration: none;
+}
+
+#post-list .card-body {
+  background: #000;
+  color: inherit;
+  padding: 20px 18px 18px;
+}
+
+#post-list .card-title {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+#post-list .card-text p,
+#post-list .post-meta,
+#post-list .categories,
+#post-list .pin,
+#post-list .post-meta i,
+#post-list .post-meta span {
+  color: inherit;
+}
+
+#post-list .card-text {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+#post-list .post-meta {
+  font-size: 20px;
+  line-height: 32px;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .undertale-dialogue-item,
+  #post-list .card-body {
+    padding: 16px 14px;
+  }
+
+  .undertale-dialogue-title,
+  #post-list .card-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .undertale-dialogue-meta,
+  .undertale-dialogue-excerpt,
+  #post-list .post-meta,
+  #post-list .card-text {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+main .page-content h1,
+main .page-content h2,
+main .page-content h3 {
+  color: var(--undertale-yellow);
+}
+
+main .page-content ul,
+main .page-content ol {
+  padding-left: 24px;
+}
+
+main .page-content li {
+  margin-bottom: 8px;
+}
+
+main .page-content .undertale-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+main .page-content .undertale-list li {
+  border: 2px solid var(--undertale-border);
+  background: #000;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+main .page-content .undertale-list a {
+  color: var(--undertale-yellow);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 1200px) {
+  .undertale-menu {
+    top: 12px;
+    left: 12px;
+    right: auto;
+    width: min(290px, calc(100vw - 24px));
+  }
+}
+
+@media (max-width: 768px) {
+  .undertale-menu-toggle {
+    display: block;
+  }
+
+  #main-wrapper > .container {
+    padding-top: 88px;
+  }
+
+  main {
+    padding: 16px 12px 40px;
+    border-width: 3px;
+  }
+
+  main h1 { font-size: 32px; line-height: 48px; }
+  main h2,
+  main h3 { font-size: 32px; line-height: 48px; }
+
+  .undertale-menu {
+    position: fixed;
+    top: max(52px, calc(12px + env(safe-area-inset-top)));
+    left: max(12px, env(safe-area-inset-left));
+    right: auto;
+    width: min(88vw, 320px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    padding: 12px 14px;
+    z-index: 50;
+    display: none;
+  }
+
+  .undertale-menu.is-open {
+    display: flex;
+  }
+
+  .undertale-menu::before {
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .undertale-menu-item {
+    font-size: clamp(15px, 4vw, 20px);
+    line-height: clamp(20px, 5vw, 28px);
+    letter-spacing: 1px;
+    padding: 8px 12px 8px 30px;
+    min-height: 44px;
+  }
+
+  #undertale-intro-name {
+    font-size: 32px;
+    line-height: 48px;
+    min-height: 48px;
+    letter-spacing: 2px;
+  }
+
+  #undertale-intro-alias {
+    font-size: 16px;
+    line-height: 32px;
+    min-height: 32px;
+    letter-spacing: 1px;
+  }
+
+  #undertale-sound-toggle {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .undertale-menu {
+    width: min(42vw, 260px);
+    max-height: calc(100dvh - 20px);
+    padding: 10px 12px;
+  }
+
+  .undertale-menu-item {
+    font-size: clamp(13px, 2vw, 18px);
+    line-height: 24px;
+    letter-spacing: 1px;
+    padding: 6px 10px 6px 26px;
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .undertale-menu {
+    width: min(90vw, 280px);
+    left: 10px;
+    top: 10px;
+  }
+
+  #undertale-sound-toggle {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html, body, body *,
+body *::before, body *::after {
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+}

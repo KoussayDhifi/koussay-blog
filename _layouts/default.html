@@ -12,11 +12,59 @@ layout: compress
   {% capture prefer_mode %}data-mode="{{ site.theme_mode }}"{% endcapture %}
 {% endif %}
 
+{% assign body_class = 'blogs-page' %}
+{% assign current_path = page.url | default: '/' %}
+
+{% if current_path == '/' or current_path contains '/page' %}
+  {% assign body_class = 'blogs-page' %}
+{% elsif current_path contains '/projects' %}
+  {% assign body_class = 'projects-page' %}
+{% elsif current_path contains '/certifications' %}
+  {% assign body_class = 'certifications-page' %}
+{% elsif current_path contains '/resume' %}
+  {% assign body_class = 'resume-page' %}
+{% elsif current_path contains '/about' %}
+  {% assign body_class = 'about-page' %}
+{% elsif current_path contains '/contact' %}
+  {% assign body_class = 'contact-page' %}
+{% else %}
+  {% assign body_class = 'blogs-page' %}
+{% endif %}
+
 <!-- `site.alt_lang` can specify a language different from the UI -->
 <html lang="{{ page.lang | default: site.alt_lang | default: site.lang }}" {{ prefer_mode }}>
   {% include head.html %}
 
-  <body>
+  <body data-baseurl="{{ site.baseurl | default: '/' }}"{% if body_class != '' %} class="{{ body_class }}"{% endif %}>
+    <button id="undertale-sound-toggle" type="button" aria-label="Mute sound">Sound: ON</button>
+
+    <div id="undertale-intro" aria-live="polite">
+      <div id="undertale-intro-panel">
+        <div id="undertale-intro-welcome">Welcome To my Portfolio</div>
+        <div id="undertale-intro-hint">Click to continue</div>
+        <button id="undertale-intro-start" class="undertale-button" type="button">Start</button>
+        <div id="undertale-intro-name" aria-live="polite"></div>
+        <div id="undertale-intro-alias" aria-live="polite"></div>
+        <div id="undertale-intro-actions">
+          <button id="undertale-intro-skip" class="undertale-button" type="button">Skip intro</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="undertale-menu-toggle" class="undertale-menu-toggle" type="button" aria-expanded="false" aria-controls="undertale-menu">Menu</button>
+
+    <nav id="undertale-menu" class="undertale-menu" aria-label="Main menu">
+      <button class="undertale-menu-item is-selected" type="button" data-url="{{ '/' | relative_url }}">BLOGS</button>
+      <button class="undertale-menu-item" type="button" data-url="{{ '/projects/' | relative_url }}">PROJECTS</button>
+      <button class="undertale-menu-item" type="button" data-url="{{ '/certifications/' | relative_url }}">CERTIFICATIONS</button>
+      <button class="undertale-menu-item" type="button" data-url="{{ '/resume/' | relative_url }}">RESUME</button>
+      <button class="undertale-menu-item" type="button" data-url="{{ '/about/' | relative_url }}">ABOUT</button>
+      <button class="undertale-menu-item" type="button" data-url="{{ '/contact/' | relative_url }}">CONTACT</button>
+      <button id="undertale-replay-intro" class="undertale-button" type="button">Replay intro</button>
+    </nav>
+
+    <div id="undertale-error" role="alert" aria-live="assertive"></div>
+
     {% include sidebar.html lang=lang %}
 
     <div id="main-wrapper" class="d-flex justify-content-center">
@@ -82,5 +130,6 @@ layout: compress
     {% endfor %}
 
     {% include_cached search-loader.html lang=lang %}
+    <script src="{{ '/assets/js/undertale-redesign.js' | relative_url }}" defer></script>
   </body>
 </html>
